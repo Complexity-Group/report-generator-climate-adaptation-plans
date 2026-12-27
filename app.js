@@ -67,11 +67,11 @@ const base64 = async (url) => { const r = await fetch(url); if (!r.ok) throw new
 let ready;
 function loadPdfTools() {
   ready = ready || (async () => {
-    const files = ['Newsreader-Light', 'Newsreader-Regular', 'Newsreader-Medium', 'Newsreader-Italic', 'Manrope-Medium', 'Manrope-Bold'].map((f) => f + '.ttf');
+    const files = ['Newsreader-Light', 'Newsreader-Regular', 'Newsreader-Medium', 'Newsreader-Italic'].map((f) => f + '.ttf');
     const [data] = await Promise.all([Promise.all(files.map((f) => base64('vendor/' + f))), script('vendor/pdfmake.min.js')]);
     pdfMake.vfs = Object.fromEntries(files.map((f, i) => [f, data[i]]));
-    const [light, regular, medium, italic, sans, sansBold] = files;
-    pdfMake.fonts = { Newsreader: { normal: regular, bold: medium, italics: italic, bolditalics: italic }, NewsreaderLight: { normal: light, bold: medium, italics: italic, bolditalics: italic }, Manrope: { normal: sans, bold: sansBold, italics: sans, bolditalics: sansBold } };
+    const [light, regular, medium, italic] = files;
+    pdfMake.fonts = { Newsreader: { normal: regular, bold: medium, italics: italic, bolditalics: italic }, NewsreaderLight: { normal: light, bold: medium, italics: italic, bolditalics: italic } };
   })().catch((e) => { ready = null; throw e; });
   return ready;
 }
