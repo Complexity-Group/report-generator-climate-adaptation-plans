@@ -250,7 +250,7 @@ function buildReport({ plans, chosen, level, forPlace, today, letter, url, datab
 
     h1('What this report covers'),
     p('The report draws on plans in the database that match these choices:'),
-    { table: { widths: [110, '*'], body: chosenRows.map(([k, v]) => [{ text: k, style: 'small', margin: [0, 1, 0, 0] }, { text: v.join(', '), style: 'body', margin: [0, 0, 0, 0] }]) }, layout: hair, margin: [0, 2, 0, 10] },
+    { table: { widths: [110, '*'], body: chosenRows.map(([k, v]) => [{ text: k, style: 'label' }, { text: v.join(', '), style: 'body', margin: [0, 0, 0, 0] }]) }, layout: hair, margin: [0, 2, 0, 10] },
     p(several ? 'A plan matches when it has at least one of your choices in every group you used. Plans that share the most choices come first.' : 'A plan matches when it is listed under this category in the database.'),
     ...(guided ? [p(`The parts that follow keep the order of a climate action plan. Each section says what it is for, what existing plans put in it, and how some of them did it. You can use them as an outline for your own plan.${several ? ' A section that applies to several of your choices appears once, with what is particular to each choice listed under it.' : ''}`),
       p('A count such as “in 30 of the 42 plans searched” comes from a word search of the plans that could be read, so it is approximate. A “general example” comes from a plan with your category but is about something else.', { style: 'small', margin: [0, 0, 0, 8] })] : []),
@@ -277,7 +277,7 @@ function buildReport({ plans, chosen, level, forPlace, today, letter, url, datab
 
     ...(approaches.length ? [h1('Approaches compared'),
       p('All the measures summarized for your selection, sorted by how they work. A plan rarely relies on one approach, so look for a mix that fits your place. Sorting is automatic and approximate.'),
-      { table: { headerRows: 1, dontBreakRows: true, widths: [130, 50, 40, '*'], body: [['Approach', 'Measures', 'Plans', 'Example'].map((t) => ({ text: t, style: 'th' })), ...approaches.map((a) => [{ stack: [{ text: a.name, style: 'small', bold: true, color: COLORS.ink }, { text: a.about, style: 'small' }] }, { text: String(a.n), style: 'small' }, { text: String(a.places), style: 'small' }, { text: [{ text: `${place(a.ex.plan)}: `, color: COLORS.ink }, a.ex.text], style: 'small' }])] }, layout: hair, margin: [0, 2, 0, 6] }] : []),
+      { table: { headerRows: 1, dontBreakRows: true, widths: [130, 50, 40, '*'], body: [['Approach', 'Measures', 'Plans', 'Example'].map((t) => ({ text: t, style: 'th' })), ...approaches.map((a) => [{ stack: [{ text: a.name, style: 'label', bold: true, color: COLORS.ink }, { text: a.about, style: 'small' }] }, { text: String(a.n), style: 'small' }, { text: String(a.places), style: 'small' }, { text: [{ text: `${place(a.ex.plan)}: `, color: COLORS.ink }, a.ex.text], style: 'small' }])] }, layout: hair, margin: [0, 2, 0, 6] }] : []),
 
     h1('Places to learn from'),
     p(several ? 'These plans share the most of your choices. Reading a few in full, and contacting the people behind them, will tell you more than this summary can.' : 'These plans have the most statements on your category. Reading a few in full, and contacting the people behind them, will tell you more than this summary can.'),
@@ -285,7 +285,7 @@ function buildReport({ plans, chosen, level, forPlace, today, letter, url, datab
 
     h1('Questions for your own plan'),
     p('Questions to discuss locally before choosing measures. They are prompts by Complexity Group and do not come from the plans.'),
-    { table: { dontBreakRows: true, widths: [110, '*'], body: [...picked.map((t) => [t, QUESTIONS[t] || 'What is changing here, who is affected first, and what is already being done?']), ...(several && overlap.length ? [['Your choices together', `Which measures for ${overlap[0].name.toLowerCase()} would help with ${list([...new Set(overlap[0].rows.map((r) => r.pick.tag))].slice(0, 4))} at once, and could any of them make one better and another worse?`]] : [])].map(([t, q]) => [{ text: t, style: 'small', bold: true, color: COLORS.ink, margin: [0, 1, 0, 0] }, { text: q, style: 'body', margin: [0, 0, 0, 0] }]) }, layout: hair, margin: [0, 2, 0, 6] },
+    { table: { dontBreakRows: true, widths: [110, '*'], body: [...picked.map((t) => [t, QUESTIONS[t] || 'What is changing here, who is affected first, and what is already being done?']), ...(several && overlap.length ? [['Your choices together', `Which measures for ${overlap[0].name.toLowerCase()} would help with ${list([...new Set(overlap[0].rows.map((r) => r.pick.tag))].slice(0, 4))} at once, and could any of them make one better and another worse?`]] : [])].map(([t, q]) => [{ text: t, style: 'label', bold: true, color: COLORS.ink }, { text: q, style: 'body', margin: [0, 0, 0, 0] }]) }, layout: hair, margin: [0, 2, 0, 6] },
 
     h1('Steps to get started'),
     p(['The order follows the five Steps to Resilience in the ', link('U.S. Climate Resilience Toolkit', 'https://toolkit.climate.gov/steps-to-resilience/steps-resilience-overview'), '. The advice under each step is Complexity Group’s.']),
@@ -320,9 +320,9 @@ function buildReport({ plans, chosen, level, forPlace, today, letter, url, datab
     pageBreakBefore: (n, after) => n.headlineLevel === 1 ? n.startPosition.verticalRatio > .74 : n.headlineLevel === 2 && (n.style === 'h2' || n.style === 'band') && n.startPosition.verticalRatio > .8 || n.headlineLevel === 3 && n.startPosition.verticalRatio > .9,
     defaultStyle: { font: 'Newsreader', fontSize: 11, lineHeight: 1.22, color: COLORS.ink },
     styles: {
-      eyebrow: { bold: true, fontSize: 9, characterSpacing: 1.1 }, title: { font: 'NewsreaderLight', fontSize: 40, lineHeight: 1 }, subtitle: { font: 'NewsreaderLight', italics: true, fontSize: 21, lineHeight: 1.12, color: COLORS.green, margin: [0, 10, 0, 0] },
-      figure: { font: 'NewsreaderLight', fontSize: 34, lineHeight: 1 }, h1: { fontSize: 19, lineHeight: 1.1, margin: [0, 20, 0, 8] }, h2: { fontSize: 14, bold: true, margin: [0, 10, 0, 1] }, band: { bold: true, fontSize: 10.5, color: COLORS.green, margin: [0, 14, 0, 2] }, h3: { bold: true, fontSize: 10, margin: [0, 4, 0, 3] },
-      body: { margin: [0, 0, 0, 7] }, small: { fontSize: 9.5, lineHeight: 1.3, color: COLORS.soft }, th: { bold: true, fontSize: 9 },
+      eyebrow: { font: 'Manrope', bold: true, fontSize: 8.5, characterSpacing: 1.1 }, title: { font: 'NewsreaderLight', fontSize: 40, lineHeight: 1 }, subtitle: { font: 'NewsreaderLight', italics: true, fontSize: 21, lineHeight: 1.12, color: COLORS.green, margin: [0, 10, 0, 0] },
+      figure: { font: 'NewsreaderLight', fontSize: 34, lineHeight: 1 }, h1: { fontSize: 19, lineHeight: 1.1, margin: [0, 20, 0, 8] }, h2: { fontSize: 14, bold: true, margin: [0, 10, 0, 1] }, band: { font: 'Manrope', bold: true, fontSize: 9, color: COLORS.green, margin: [0, 14, 0, 0] }, h3: { font: 'Manrope', bold: true, fontSize: 8.5, margin: [0, 4, 0, 3] },
+      body: { margin: [0, 0, 0, 7] }, small: { fontSize: 9.5, lineHeight: 1.3, color: COLORS.soft }, th: { font: 'Manrope', bold: true, fontSize: 8 }, label: { font: 'Manrope', fontSize: 8.5, lineHeight: 1.3, color: COLORS.soft },
     },
     content } };
 }
