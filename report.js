@@ -145,6 +145,8 @@ function pickExamples(rows, byLink, picked, matchedLinks, used) {
   return out;
 }
 
+const reportTitle = (picked) => `How others plan to adapt: ${list(picked)}`;
+
 function buildReport({ plans, chosen, level, forPlace, today, letter, url, database, guide = new Map() }) {
   const GROUP_NAMES = { eco: 'Ecosystems', land: 'Landscapes', sectors: 'Sectors', topics: 'Topics' };
   const picks = Object.entries(chosen).flatMap(([g, tags]) => tags.map((tag) => ({ group: GROUP_NAMES[g], tag })));
@@ -305,12 +307,12 @@ function buildReport({ plans, chosen, level, forPlace, today, letter, url, datab
 
     h1('About this report'),
     p(['Report generator: ', link(url.replace('https://', '').replace(/\/$/, ''), url)]),
-    p(['Suggested citation: Complexity Group. (2026). ', { text: 'Climate Adaptation Report Generator', italics: true }, ` [Web application]. ${url} (report created on ${today} for: ${list(picked)}).`]),
+    p(['Suggested citation: Complexity Group. (' + today.match(/\d{4}/)[0] + '). ', { text: reportTitle(picked), italics: true }, ` [Report created on ${today}]. Climate Adaptation Report Generator. ${url}`]),
     p('The generator is free software under the GNU General Public License v3.0. The plans remain under their publishers’ terms.'),
   ];
 
   return { matched, nMeasures, parts, doc: {
-    info: { title: `How others plan to adapt: ${list(picked)}`, author: 'Complexity Group', subject: 'Climate adaptation report', creator: url },
+    info: { title: reportTitle(picked), author: 'Complexity Group', subject: 'Climate adaptation report', creator: url },
     pageSize: letter ? 'LETTER' : 'A4', pageMargins: [56, 60, 56, 60], lang: 'en',
     footer: (page, pages) => (page === 1 ? '' : { columns: [{ text: (`How others plan to adapt: ${list(picked)}`.length > 90 ? `How others plan to adapt: ${picked.length} choices` : `How others plan to adapt: ${list(picked)}`), style: 'small' }, { text: `${page} of ${pages}`, style: 'small', alignment: 'right', width: 60 }], margin: [56, 22, 56, 0] }),
     background: (page) => (page === 1 ? { canvas: [{ type: 'rect', x: 0, y: 0, w: width, h: letter ? 792 : 841.89, color: COLORS.stone }] } : null),

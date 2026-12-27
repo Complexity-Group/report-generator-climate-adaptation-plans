@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite it."
+message: "If you use this software, please cite it. To cite a report made with it, use the citation on the last page of the report, which includes the report's title."
 type: software
 title: "Climate Adaptation Report Generator"
 authors:

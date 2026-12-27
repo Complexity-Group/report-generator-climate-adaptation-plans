@@ -58,6 +58,7 @@ function update() {
   const notes = found.flatMap((p) => p.notes.filter((n) => n.tags.some((t) => picked.includes(t)))), n = (kind) => notes.filter((x) => x.kind === kind).length;
   $('#match').textContent = !any ? 'Pick at least one ecosystem, landscape, sector or topic.' : found.length ? `${plural(found.length, 'plan')} ${found.length === 1 ? 'matches' : 'match'} your choices.` : 'No plans match all of these choices.';
   $('#detail').textContent = any && found.length ? detail(c, n('Impact'), n('Measure')) : any ? 'Try removing a choice, or using fewer groups.' : '';
+  $('#cite-title').textContent = any ? reportTitle([...new Set(picked)]) : 'How others plan to adapt: [your choices]';
   $('#go').disabled = !found.length; $('#clear').hidden = !any; $('#said').textContent = '';
 }
 
@@ -135,6 +136,7 @@ async function loadGuide() {
     const examples = [...guide.values()].flat().flatMap((r) => r.examples), sources = new Set([...examples.map((x) => x.link), ...plans.filter((p) => p.notes.length).map((p) => p.link)]).size;
     $('#covered').textContent = `So far they come from ${sources} of the ${plans.length} plans. The other plans still count in the totals and appear in the list of plans.`;
     $('#status').textContent = a.live ? 'They are read from its live list.' : `This page is using a copy saved on ${SAVED_ON}.`;
+    $('#cite-year').textContent = new Date().getFullYear(); $('#cite-date').textContent = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
     update();
   } catch (e) { console.error(e); $('#match').textContent = 'The plans could not be loaded. Please try again later.'; }
 })();
