@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Climate Adaptation Report Generator</title>
+<meta name="description" content="Choose ecosystems, landscapes, sectors and topics, and create a PDF report on how other places plan to adapt to climate change.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="top"><div class="bar"><a class="mark" href="#title">Climate Adaptation Report Generator</a><nav aria-label="Page sections"><a href="#choose">Create</a><a href="#outline">Sections</a><a href="#notes">Notes</a><a href="#cite">Cite</a></nav></div></div>
+<header class="hero w">
+<h1 id="title"><span>Climate Adaptation</span><span class="it">Report Generator</span></h1>
+<p>Create a PDF report on how other places plan to adapt to climate change, built around the ecosystems, landscapes, sectors and topics that matter where you live.</p>
+</header>
+<main>
+<div class="line"></div>
+<div class="intro w">
+<p class="eyebrow">The source</p>
+<h2 class="big" id="headline">Climate plans from around the world</h2>
+<p id="lede"></p>
+</div>
+<div class="frame">
+<form id="form">
+<section class="filters line" id="choose">
+<p class="eyebrow"><b>01</b>Choose</p>
+<h2>What is your place like, and what concerns you?</h2>
+<p class="sub">Pick as many as you like. A plan matches when it has at least one of your choices in every group you use, so fewer groups give more plans. The numbers show how many plans have each tag.</p>
+<div class="groups" id="groups"></div>
+<div class="extra">
+<label for="level">Learn from<select id="level"><option value="">All types of place</option></select></label>
+<label for="place">Name of your place (optional)<input type="text" id="place" maxlength="60" autocomplete="off" placeholder="Shown on the cover"></label>
+</div>
+</section>
+<section class="sec line" id="create">
+<div class="hd"><p class="eyebrow"><b>02</b>Create</p><h2>Your report</h2><p class="sub">The report is made in your browser. Nothing you enter is sent or stored.</p></div>
+<div class="bd"><p class="match" id="match" aria-live="polite">Loading plans</p><p class="sub" id="detail"></p>
+<div class="acts"><button class="go" type="submit" id="go" disabled>Create PDF report</button><button class="csv" type="button" id="clear" hidden>Clear choices</button></div>
+<p class="said" id="said" role="status"></p></div>
+</section>
+</form>
+<section class="sec line" id="outline">
+<div class="hd"><p class="eyebrow"><b>03</b>Sections</p><h2>What every report contains</h2><p class="sub">The layout is always the same, so reports are easy to compare.</p></div>
+<div class="bd"><ol class="toc"><li>Summary<span>The main findings for your selection, on one page.</span></li><li>What this report covers<span>What you chose and how plans were matched.</span></li><li>Climate impacts<span>What the plans say is happening or expected, and the most common concerns.</span></li><li>What others are planning<span>Planned measures for each of your choices, each with its place, plan and page.</span></li><li>Approaches compared<span>The same measures sorted by how they work, from warnings to working with nature.</span></li><li>What these plans have in common<span>Sectors, topics, landscapes and ecosystems across the matching plans.</span></li><li>Places to learn from<span>The ten plans closest to your selection.</span></li><li>Questions for your own plan<span>Prompts for local discussion, one for each of your choices.</span></li><li>Steps to get started<span>A five-step order of work.</span></li><li>Limits of this report<span>What it can and cannot tell you.</span></li><li>Plans in this report<span>The matching plans, with links.</span></li><li>About this report<span>Source, citation and license.</span></li></ol></div>
+</section>
+</div>
+<div class="end line"></div>
+</main>
+<footer>
+<dl class="frame">
+<div class="f line" id="notes"><dt>Source</dt><dd><p>The plans and tags come from <a href="https://complexity-group.github.io/database-worldwide-climate-action-plans/">Worldwide Climate Action Plans</a>, a database by Complexity Group. <span id="status" role="status"></span></p></dd></div>
+<div class="f line"><dt>Impacts and measures</dt><dd><p>Each statement in a report is a one-sentence summary of a passage in a plan, with its page counted from the start of the PDF file. Claude, an AI model, chose the passages and wrote the summaries, and many come from plans in other languages. <span id="covered"></span> Check the page in the plan before you rely on or quote a statement.</p></dd></div>
+<div class="f line"><dt>Limits</dt><dd><p>A measure in a plan is an intention, not proof that it was carried out or worked. Each plan contributes a few statements, not all it contains. A report is a starting point for your own plan and does not replace local data, local knowledge or professional advice.</p></dd></div>
+<div class="f line" id="cite"><dt>How to cite</dt><dd><p>Complexity Group. (2026). <em>Climate Adaptation Report Generator</em> [Web application]. <a href="https://complexity-group.github.io/report-generator-climate-adaptation-plans/">https://complexity-group.github.io/<wbr>report-generator-climate-adaptation-plans/</a></p></dd></div>
+<div class="f line" id="disclosure"><dt>Research methods disclosure</dt><dd><p>During the preparation of this page, Complexity Group used Claude (Claude Opus 5.6, Anthropic) on December 26, 2026 to assist with designing the page and report layout, writing the HTML, CSS and JavaScript code, selecting passages from the plans, summarizing and translating them into the impact and measure statements shown in the reports, and drafting the explanatory text and questions. After using this tool, the author reviewed, edited, and validated all code and outputs and takes full responsibility for the final product.</p></dd></div>
+<div class="f line"><dt>License</dt><dd><p><a href="https://github.com/Complexity-Group/report-generator-climate-adaptation-plans/blob/HEAD/LICENSE">GNU General Public License v3.0</a>. The plans remain under their publishers&#39; terms. <a href="https://github.com/Complexity-Group/report-generator-climate-adaptation-plans">Source code and data</a>. See also <a href="https://complexity-group.github.io/database-worldwide-climate-action-plans/">Worldwide Climate Action Plans</a>, <a href="https://complexity-group.github.io/database-childrens-books-advancing-complexity-thinking/">Children&#39;s Books Advancing Complexity Thinking</a>, <a href="https://complexity-group.github.io/dashboard-california-ecological-footprint/">California&#39;s Ecological Footprint</a>, <a href="https://complexity-group.github.io/dashboard-california-sustainable-population-per-ecoregion/">California ecoregion capacity</a> and <a href="https://complexity-group.github.io/dashboard-california-food-insecurity/">California&#39;s Food Insecurity</a>.</p></dd></div>
+</dl>
+<div class="end line"></div>
+</footer>
+<noscript>This page needs JavaScript.</noscript>
+<script src="report.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
