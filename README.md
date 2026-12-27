@@ -61,6 +61,8 @@ Reports share one order. Parts 4 to 8 follow a climate action plan: each section
 | `Tags` | Tags from the database, separated by commas |
 | `Summary` | One plain sentence |
 
+When you change `app.js`, `report.js` or `styles.css`, also change the `?v=` value after their names in `index.html`, so browsers load the new files together.
+
 If the sheet cannot be read, the page uses the saved copies in `data/`.
 
 ## How to cite
