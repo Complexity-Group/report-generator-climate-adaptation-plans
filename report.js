@@ -186,7 +186,7 @@ function buildReport({ plans, chosen, level, forPlace, today, letter, url, datab
   const hair = { hLineWidth: (i, n) => (i === 0 || i === n.table.body.length ? 0 : .5), vLineWidth: () => 0, hLineColor: () => COLORS.rule, paddingLeft: (i) => (i ? 8 : 0), paddingRight: () => 0, paddingTop: () => 5, paddingBottom: () => 5 };
   const bar = (rows, full = (inner - 20) / 2) => {
     const max = rows[0]?.[1] || 1, w = Math.min(full, 330) - 104 - 8 - 26;
-    return { table: { widths: [104, w + 26], body: rows.map(([t, v]) => [{ text: t, style: 'small' }, { columnGap: 0, columns: [{ canvas: [{ type: 'rect', x: 0, y: 3, w: Math.max(2, w * v / max), h: 6, color: COLORS.green }], width: Math.max(2, w * v / max) }, { text: String(v), style: 'small', width: 20, margin: [5, 0, 0, 0] }] }]) },
+    return { table: { widths: [104, w + 26], body: rows.map(([t, v]) => [{ text: t, style: 'small' }, { columnGap: 0, columns: [{ canvas: [{ type: 'rect', x: 0, y: 1, w: Math.max(2, w * v / max), h: 6, color: COLORS.green }], width: Math.max(2, w * v / max) }, { text: String(v), style: 'small', width: 20, margin: [5, 0, 0, 0] }] }]) },
       layout: { ...hair, paddingTop: () => 2, paddingBottom: () => 2 } };
   };
   const measure = (m) => ({ unbreakable: true, margin: [0, 0, 0, 9], stack: [
@@ -219,7 +219,7 @@ function buildReport({ plans, chosen, level, forPlace, today, letter, url, datab
   const matrix = () => {
     const rows = [...overlap, ...specific.filter((s) => s.rows.length === 1)].slice(0, MATRIX_ROWS), has = (s, x) => s.rows.some((r) => r.pick === x);
     if (picks.length > MATRIX_COLS) return { table: { headerRows: 1, dontBreakRows: true, widths: [190, '*'], body: [['Topic', 'Matters for'].map((t) => ({ text: t, style: 'th' })), ...rows.map((s) => [{ text: s.name, style: 'small', color: COLORS.ink }, { text: s.rows.map((r) => r.pick.tag).join(', '), style: 'small' }])] }, layout: hair, margin: [0, 2, 0, 8] };
-    const dot = (on) => (on ? { canvas: [{ type: 'ellipse', x: 5, y: 6, r1: 3.6, r2: 3.6, color: COLORS.green }] } : { text: '–', style: 'small', color: COLORS.faint });
+    const dot = (on) => (on ? { canvas: [{ type: 'ellipse', x: 5, y: 4, r1: 3.6, r2: 3.6, color: COLORS.green }] } : { text: '–', style: 'small', color: COLORS.faint });
     return { table: { headerRows: 1, dontBreakRows: true, widths: [170, ...picks.map(() => '*')], body: [[{ text: 'Topic', style: 'th' }, ...picks.map((x) => ({ text: x.tag, style: 'th' }))], ...rows.map((s) => [{ text: s.name, style: 'small', color: COLORS.ink }, ...picks.map((x) => dot(has(s, x)))])] }, layout: hair, margin: [0, 2, 0, 8] };
   };
 
@@ -250,7 +250,7 @@ function buildReport({ plans, chosen, level, forPlace, today, letter, url, datab
 
     h1('What this report covers'),
     p('The report draws on plans in the database that match these choices:'),
-    { table: { widths: [110, '*'], body: chosenRows.map(([k, v]) => [{ text: k, style: 'small' }, { text: v.join(', '), style: 'body', margin: [0, 0, 0, 0] }]) }, layout: hair, margin: [0, 2, 0, 10] },
+    { table: { widths: [110, '*'], body: chosenRows.map(([k, v]) => [{ text: k, style: 'small', margin: [0, 1, 0, 0] }, { text: v.join(', '), style: 'body', margin: [0, 0, 0, 0] }]) }, layout: hair, margin: [0, 2, 0, 10] },
     p(several ? 'A plan matches when it has at least one of your choices in every group you used. Plans that share the most choices come first.' : 'A plan matches when it is listed under this category in the database.'),
     ...(guided ? [p(`The parts that follow keep the order of a climate action plan. Each section says what it is for, what existing plans put in it, and how some of them did it. You can use them as an outline for your own plan.${several ? ' A section that applies to several of your choices appears once, with what is particular to each choice listed under it.' : ''}`),
       p('A count such as “in 30 of the 42 plans searched” comes from a word search of the plans that could be read, so it is approximate. A “general example” comes from a plan with your category but is about something else.', { style: 'small', margin: [0, 0, 0, 8] })] : []),
@@ -285,7 +285,7 @@ function buildReport({ plans, chosen, level, forPlace, today, letter, url, datab
 
     h1('Questions for your own plan'),
     p('Questions to discuss locally before choosing measures. They are prompts by Complexity Group and do not come from the plans.'),
-    { table: { dontBreakRows: true, widths: [110, '*'], body: [...picked.map((t) => [t, QUESTIONS[t] || 'What is changing here, who is affected first, and what is already being done?']), ...(several && overlap.length ? [['Your choices together', `Which measures for ${overlap[0].name.toLowerCase()} would help with ${list([...new Set(overlap[0].rows.map((r) => r.pick.tag))].slice(0, 4))} at once, and could any of them make one better and another worse?`]] : [])].map(([t, q]) => [{ text: t, style: 'small', bold: true, color: COLORS.ink }, { text: q, style: 'body', margin: [0, 0, 0, 0] }]) }, layout: hair, margin: [0, 2, 0, 6] },
+    { table: { dontBreakRows: true, widths: [110, '*'], body: [...picked.map((t) => [t, QUESTIONS[t] || 'What is changing here, who is affected first, and what is already being done?']), ...(several && overlap.length ? [['Your choices together', `Which measures for ${overlap[0].name.toLowerCase()} would help with ${list([...new Set(overlap[0].rows.map((r) => r.pick.tag))].slice(0, 4))} at once, and could any of them make one better and another worse?`]] : [])].map(([t, q]) => [{ text: t, style: 'small', bold: true, color: COLORS.ink, margin: [0, 1, 0, 0] }, { text: q, style: 'body', margin: [0, 0, 0, 0] }]) }, layout: hair, margin: [0, 2, 0, 6] },
 
     h1('Steps to get started'),
     p(['The order follows the five Steps to Resilience in the ', link('U.S. Climate Resilience Toolkit', 'https://toolkit.climate.gov/steps-to-resilience/steps-resilience-overview'), '. The advice under each step is Complexity Group’s.']),
@@ -320,9 +320,9 @@ function buildReport({ plans, chosen, level, forPlace, today, letter, url, datab
     pageBreakBefore: (n, after) => n.headlineLevel === 1 ? n.startPosition.verticalRatio > .74 : n.headlineLevel === 2 && (n.style === 'h2' || n.style === 'band') && n.startPosition.verticalRatio > .8 || n.headlineLevel === 3 && n.startPosition.verticalRatio > .9,
     defaultStyle: { font: 'Newsreader', fontSize: 11, lineHeight: 1.22, color: COLORS.ink },
     styles: {
-      eyebrow: { font: 'Manrope', bold: true, fontSize: 8.5, characterSpacing: 1.1 }, title: { font: 'NewsreaderLight', fontSize: 40, lineHeight: 1 }, subtitle: { font: 'NewsreaderLight', italics: true, fontSize: 21, lineHeight: 1.12, color: COLORS.green, margin: [0, 10, 0, 0] },
-      figure: { font: 'NewsreaderLight', fontSize: 34, lineHeight: 1 }, h1: { fontSize: 19, lineHeight: 1.1, margin: [0, 20, 0, 8] }, h2: { fontSize: 14, bold: true, margin: [0, 10, 0, 1] }, band: { font: 'Manrope', bold: true, fontSize: 9, color: COLORS.green, margin: [0, 14, 0, 0] }, h3: { font: 'Manrope', bold: true, fontSize: 8.5, margin: [0, 4, 0, 3] },
-      body: { margin: [0, 0, 0, 7] }, small: { font: 'Manrope', fontSize: 8.5, lineHeight: 1.3, color: COLORS.soft }, th: { font: 'Manrope', bold: true, fontSize: 8 },
+      eyebrow: { bold: true, fontSize: 9, characterSpacing: 1.1 }, title: { font: 'NewsreaderLight', fontSize: 40, lineHeight: 1 }, subtitle: { font: 'NewsreaderLight', italics: true, fontSize: 21, lineHeight: 1.12, color: COLORS.green, margin: [0, 10, 0, 0] },
+      figure: { font: 'NewsreaderLight', fontSize: 34, lineHeight: 1 }, h1: { fontSize: 19, lineHeight: 1.1, margin: [0, 20, 0, 8] }, h2: { fontSize: 14, bold: true, margin: [0, 10, 0, 1] }, band: { bold: true, fontSize: 10.5, color: COLORS.green, margin: [0, 14, 0, 2] }, h3: { bold: true, fontSize: 10, margin: [0, 4, 0, 3] },
+      body: { margin: [0, 0, 0, 7] }, small: { fontSize: 9.5, lineHeight: 1.3, color: COLORS.soft }, th: { bold: true, fontSize: 9 },
     },
     content } };
 }

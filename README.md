@@ -42,7 +42,7 @@ Reports share one order. Parts 4 to 8 follow a climate action plan: each section
 | `data/plan_sections.csv` | Saved copy of the plan sections of each category |
 | `data/climate_action_plans.csv` | Saved copy of the plans and tags |
 | `vendor/pdfmake.min.js` | [pdfmake](https://pdfmake.github.io/docs/) 0.2.20, which makes the PDF (MIT license, see `vendor/pdfmake-LICENSE.txt`) |
-| `vendor/*.ttf` | The Newsreader and Manrope typefaces ([SIL Open Font License 1.1](https://openfontlicense.org)) |
+| `vendor/*.ttf` | The Newsreader typeface ([SIL Open Font License 1.1](https://openfontlicense.org)) |
 | `CITATION.cff` | Citation details |
 | `LICENSE` | GNU General Public License v3.0 |
 
