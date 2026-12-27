@@ -1,12 +1,13 @@
 'use strict';
 // Plans come from the "Database" tab of Complexity Group's "Worldwide Database of Climate Action Plans" Google Sheet,
-// impacts and measures from its "Summaries" tab. Both are read live, and the copies in data/ are used if that fails.
+// impacts and measures from its "Summaries" tab, and what plans contain in each section from the tabs "Ecosystems", "Landscapes",
+// "Sectors" and "Topics". All are read live, and the copies in data/ are used if that fails.
 const SHEET = 'https://docs.google.com/spreadsheets/d/1WPhG3RhsqLI_gF92wrfnA4-otBluKeudzkTijYJ2VNw/export?format=csv&gid=';
 const PLANS = [SHEET + '86603214', 'data/climate_action_plans.csv'];
 const NOTES = [SHEET + '1794097474', 'data/plan_notes.csv'];
+const GUIDE = { Ecosystems: '2067919930', Landscapes: '840237878', Sectors: '594431982', Topics: '1082240009' }, GUIDE_COPY = 'data/plan_sections.csv';
 const SAVED_ON = 'December 26, 2026';
 const PAGE_URL = 'https://complexity-group.github.io/report-generator-climate-adaptation-plans/', DATABASE_URL = 'https://complexity-group.github.io/database-worldwide-climate-action-plans/';
-const MIN_PLANS = 5; // tags on fewer plans are not offered
 // Spelling variants in the sheet, merged so that each tag appears once in the filters
 const SAME = { wetlands: 'Wetland', floodplains: 'Floodplain', coasta: 'Coastal', watshoe: 'Washoe', mountains: 'Mountain', grasslands: 'Grassland', 'food systems': 'Food' };
 
@@ -44,14 +45,19 @@ function toPlan(r) {
 }
 
 const GROUPS = { eco: 'Ecosystems', land: 'Landscapes', sectors: 'Sectors', topics: 'Topics' };
-let plans = [];
+let plans = [], guide = new Map();
 const chosen = () => Object.fromEntries(Object.keys(GROUPS).map((g) => [g, [...document.querySelectorAll(`#groups input[name=${g}]:checked`)].map((i) => i.value)]));
 
+function detail(c, impacts, measures) {
+  const picks = Object.entries(c).flatMap(([g, v]) => v.map((tag) => ({ group: GROUPS[g], tag }))), found = ['A', 'B', 'C', 'D', 'E'].flatMap((k) => mergeSections(k, picks, guide).sections), both = found.filter((s) => !s.shared && s.rows.length > 1).length;
+  const extra = [impacts && plural(impacts, 'climate impact'), measures && plural(measures, 'planned measure')].filter(Boolean).join(' and ');
+  return [found.length && `The report will have ${plural(found.length, 'plan section')}${picks.length > 1 ? `, with ${both ? plural(both, 'topic') : 'no topics'} shared by your choices` : ''}.`, extra && `It will also draw on ${extra}.`].filter(Boolean).join(' ');
+}
 function update() {
   const c = chosen(), any = Object.values(c).some((v) => v.length), found = matchPlans(plans, c, $('#level').value), picked = Object.values(c).flat();
   const notes = found.flatMap((p) => p.notes.filter((n) => n.tags.some((t) => picked.includes(t)))), n = (kind) => notes.filter((x) => x.kind === kind).length;
   $('#match').textContent = !any ? 'Pick at least one ecosystem, landscape, sector or topic.' : found.length ? `${plural(found.length, 'plan')} ${found.length === 1 ? 'matches' : 'match'} your choices.` : 'No plans match all of these choices.';
-  $('#detail').textContent = any && found.length ? `The report will draw on ${plural(n('Impact'), 'climate impact')} and ${plural(n('Measure'), 'planned measure')} from them.` : any ? 'Try removing a choice, or using fewer groups.' : '';
+  $('#detail').textContent = any && found.length ? detail(c, n('Impact'), n('Measure')) : any ? 'Try removing a choice, or using fewer groups.' : '';
   $('#go').disabled = !found.length; $('#clear').hidden = !any; $('#said').textContent = '';
 }
 
@@ -75,7 +81,7 @@ async function create(e) {
   try {
     await loadPdfTools();
     const c = chosen(), place = clean($('#place').value), today = new Date();
-    const { doc, matched } = buildReport({ plans, chosen: c, level: $('#level').value, forPlace: place, letter: /-(US|CA|MX|PH)$/i.test(navigator.language),
+    const { doc, matched } = buildReport({ plans, guide, chosen: c, level: $('#level').value, forPlace: place, letter: /-(US|CA|MX|PH)$/i.test(navigator.language),
       today: today.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }), url: PAGE_URL, database: DATABASE_URL });
     const slug = (s) => s.normalize('NFD').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '');
     const day = [today.getFullYear(), today.getMonth() + 1, today.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
@@ -95,9 +101,22 @@ async function load(urls) {
   }
   throw new Error('No data');
 }
+async function loadGuide() {
+  let rows;
+  try { rows = (await Promise.all(Object.entries(GUIDE).map(async ([g, gid]) => (await load([SHEET + gid])).rows.map((r) => ({ Group: g, ...r }))))).flat(); }
+  catch (e) { console.warn(e); rows = (await load([GUIDE_COPY])).rows; }
+  const out = new Map();
+  for (const r of rows) {
+    const key = `${clean(r.Group)}|${clean(r.Category)}`; if (!clean(r.Section)) continue;
+    if (!out.has(key)) out.set(key, []);
+    out.get(key).push({ part: clean(r.Part), section: clean(r.Section), type: clean(r['Section Type']), desc: clean(r['What It Is Meant to Describe']), text: clean(r['What the Plans Include']), examples: toExamples(r['Interesting Examples (PDF Page)'], r['PDF Links (Same Order as the Examples)']) });
+  }
+  return out;
+}
 (async () => {
   try {
-    const [a, b] = await Promise.all([load(PLANS), load(NOTES)]);
+    const [a, b, g] = await Promise.all([load(PLANS), load(NOTES), loadGuide().catch((e) => { console.error(e); return new Map(); })]);
+    guide = g;
     plans = a.rows.filter((r) => clean(r['Plan Name']) && /^https:/.test(clean(r['PDF Link']))).map(toPlan);
     // A statement belongs to one exact PDF, so statements about a replaced document are never shown
     const byLink = new Map(plans.map((p) => [p.link, p]));
@@ -105,15 +124,16 @@ async function load(urls) {
     for (const [g, name] of Object.entries(GROUPS)) {
       const n = new Map(); for (const p of plans) for (const t of p[g]) n.set(t, (n.get(t) || 0) + 1);
       const set = el('fieldset'), box = el('div', null, 'chips'); set.append(el('legend', name), box);
-      [...n].filter(([, v]) => v >= MIN_PLANS).sort((x, y) => x[0].localeCompare(y[0])).forEach(([t, v]) => { const l = el('label', null, 'chip'), i = el('input'), s = el('span', t); i.type = 'checkbox'; i.name = g; i.value = t; s.append(el('em', v)); l.append(i, s); box.append(l); });
+      [...n].sort((x, y) => x[0].localeCompare(y[0])).forEach(([t, v]) => { const l = el('label', null, 'chip'), i = el('input'), s = el('span', t); i.type = 'checkbox'; i.name = g; i.value = t; s.append(el('em', v)); l.append(i, s); box.append(l); });
       $('#groups').append(set);
     }
     const names = { 'Country or territory': 'Countries and territories', State: 'US states', County: 'Counties', City: 'Cities', Tribe: 'Tribes' };
     Object.entries(names).forEach(([v, t]) => { if (plans.some((p) => p.level === v)) $('#level').append(new Option(t, v)); });
-    const with_ = plans.filter((p) => p.notes.length).length, total = plans.reduce((s, p) => s + p.notes.length, 0), countries = new Set(plans.map((p) => p.country)).size;
+    const countries = new Set(plans.map((p) => p.country)).size;
     $('#headline').replaceChildren(el('mark', plural(plans.length, 'climate plan')), ` from ${plural(countries, 'country or territory', 'countries and territories')}`);
-    $('#lede').textContent = 'Useful if your place has no adaptation plan yet, or if you want to see how others facing similar conditions are preparing.';
-    $('#covered').textContent = `So far there are ${total} statements from ${with_} plans. The other plans still count in the totals and appear in the list of plans.`;
+    $('#lede').textContent = 'Useful if your place has no climate plan yet, if you are updating one, or if you want to see how others facing similar conditions are preparing.';
+    const examples = [...guide.values()].flat().flatMap((r) => r.examples), sources = new Set([...examples.map((x) => x.link), ...plans.filter((p) => p.notes.length).map((p) => p.link)]).size;
+    $('#covered').textContent = `So far they come from ${sources} of the ${plans.length} plans. The other plans still count in the totals and appear in the list of plans.`;
     $('#status').textContent = a.live ? 'They are read from its live list.' : `This page is using a copy saved on ${SAVED_ON}.`;
     update();
   } catch (e) { console.error(e); $('#match').textContent = 'The plans could not be loaded. Please try again later.'; }

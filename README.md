@@ -5,25 +5,31 @@
 Creates a PDF report on how other places plan to adapt to climate change, for any combination of ecosystems, landscapes, sectors and topics. It is for people whose place has no adaptation plan yet, and for anyone who wants to learn from places facing similar conditions.
 
 ## Report sections
-Every report has the same layout:
+Reports share one order. Parts 4 to 8 follow a climate action plan: each section says what it is for, what existing plans include, and gives examples with page numbers.
 
-1. **Summary:** The main findings for your selection, on one page.
+1. **Summary:** The main findings for your selection.
 2. **What this report covers:** What you chose and how plans were matched.
-3. **Climate impacts:** What the plans say is happening or expected, and the most common concerns.
-4. **What others are planning:** Planned measures for each of your choices, each with its place, plan and page.
-5. **Approaches compared:** The same measures sorted by how they work, from warnings to working with nature.
-6. **What these plans have in common:** Sectors, topics, landscapes and ecosystems across the matching plans.
-7. **Places to learn from:** The ten plans closest to your selection.
-8. **Questions for your own plan:** Prompts for local discussion, one for each of your choices.
-9. **Steps to get started:** A five-step order of work.
-10. **Limits of this report:** What it can and cannot tell you.
-11. **Plans in this report:** The matching plans, with links.
-12. **About this report:** Source, citation and license.
+3. **How your choices connect:** Only with two or more choices: which topics they share, and which belong to one of them.
+4. **Setting the scene:** Local circumstances, laws, and how plans are put together.
+5. **Climate risks:** Past and projected climate, impacts, and loss and damage.
+6. **Adaptation:** Goals, then a section for each topic that matters for your choices, such as water, wildfire or health.
+7. **Cutting emissions:** Targets and measures, with topics such as energy, transport or waste where they apply.
+8. **Making it happen:** Equity, actions, costs, skills, coordination and monitoring.
+9. **More measures from the matching plans:** Planned measures for each choice, each with its place, plan and page.
+10. **Approaches compared:** The measures sorted by how they work, from warnings to working with nature.
+11. **Places to learn from:** The ten plans closest to your selection.
+12. **Questions for your own plan:** Prompts for local discussion.
+13. **Steps to get started:** A five-step order of work.
+14. **Limits, plans and sources:** What the report can and cannot tell you, the matching plans with links, and how to cite it.
+
+**One category:** the report uses that category's own list of sections. "How your choices connect" is left out.
+
+**Several categories:** the lists are merged. A section that several categories share appears once, with what is particular to each choice listed under it. Topics that serve several choices come first. Examples take turns between the choices, and plans that match the whole selection are used first. An example from any other plan is labeled.
 
 ## How it works
-1. The page reads the plans and their tags from the "Worldwide Database of Climate Action Plans" Google Sheet.
+1. The page reads the plans, their categories, the plan sections and the statements from the "Worldwide Database of Climate Action Plans" Google Sheet.
 2. A plan matches when it has at least one chosen tag in every group the visitor used. Plans with the most shared tags come first.
-3. The report combines the climate impacts and planned measures summarized from the matching plans, groups them by the visitor's choices, and compares approaches across plans.
+3. The report merges the plan sections of the chosen categories, picks examples for them, adds other climate impacts and planned measures from the matching plans, and compares approaches.
 4. The PDF is made in the visitor's browser. Nothing is sent to a server.
 
 ## Files
@@ -31,8 +37,9 @@ Every report has the same layout:
 | File | Contents |
 |---|---|
 | `index.html`, `app.js`, `styles.css` | The page |
-| `report.js` | The report template: matching, sections, questions, steps and layout |
+| `report.js` | The report template: matching, merging sections, examples, questions, steps and layout |
 | `data/plan_notes.csv` | Saved copy of the impacts and measures |
+| `data/plan_sections.csv` | Saved copy of the plan sections of each category |
 | `data/climate_action_plans.csv` | Saved copy of the plans and tags |
 | `vendor/pdfmake.min.js` | [pdfmake](https://pdfmake.github.io/docs/) 0.2.20, which makes the PDF (MIT license, see `vendor/pdfmake-LICENSE.txt`) |
 | `vendor/*.ttf` | The Newsreader and Manrope typefaces ([SIL Open Font License 1.1](https://openfontlicense.org)) |
@@ -42,6 +49,7 @@ Every report has the same layout:
 ## Updating
 - **New plan:** add it to the `Database` tab of the Google Sheet. It counts in reports right away.
 - **Impacts and measures for a plan:** add one row each to the `Summaries` tab. The `PDF Link` must be exactly the same as in the `Database` tab.
+- **Plan sections:** edit the `Ecosystems`, `Landscapes`, `Sectors` and `Topics` tabs. In the examples column, keep one example per line in the form `• Text (Place, p. 12)`, and put its PDF link on the same line of the last column. New plans do not change these tabs by themselves.
 - **Replaced PDF:** when a plan's link changes, its old statements stop appearing. Add new rows for the new document.
 
 | Column | What to enter |
@@ -61,7 +69,7 @@ If the sheet cannot be read, the page uses the saved copies in `data/`.
 
 ## Research methods disclosure
 
-During the preparation of this page, Complexity Group used Claude (Claude Opus 5.6, Anthropic) on December 26, 2026 to assist with designing the page and report layout, writing the HTML, CSS and JavaScript code, selecting passages from the plans, summarizing and translating them into the impact and measure statements shown in the reports, and drafting the explanatory text and questions. After using this tool, the author reviewed, edited, and validated all code and outputs and takes full responsibility for the final product.
+During the preparation of this page, Complexity Group used Claude (Claude Opus 5.6, Anthropic) on December 26, 2026 to assist with designing the page and report layout, writing the HTML, CSS and JavaScript code, identifying the sections of the plans and describing them, selecting passages from the plans, summarizing and translating them into the examples, impacts and measures shown in the reports, and drafting the explanatory text and questions. After using this tool, the author reviewed, edited, and validated all code and outputs and takes full responsibility for the final product.
 
 ## License
 
