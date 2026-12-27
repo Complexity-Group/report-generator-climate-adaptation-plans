@@ -1,15 +1,15 @@
 'use strict';
 // Plans come from the "Database" tab of Complexity Group's "Worldwide Database of Climate Action Plans" Google Sheet,
-// impacts and measures from its "Summaries" tab, and what plans contain in each section from the tabs "Ecosystems", "Landscapes",
-// "Sectors" and "Topics". All are read live, and the copies in data/ are used if that fails.
+// impacts and measures from its "Summaries" tab, and what plans contain in each section from the tabs "Ecosystems",
+// "Human Landscapes", "Sectors" and "Challenges and Responses". All are read live, and the copies in data/ are used if that fails.
 const SHEET = 'https://docs.google.com/spreadsheets/d/1WPhG3RhsqLI_gF92wrfnA4-otBluKeudzkTijYJ2VNw/export?format=csv&gid=';
 const PLANS = [SHEET + '86603214', 'data/climate_action_plans.csv'];
 const NOTES = [SHEET + '1794097474', 'data/plan_notes.csv'];
-const GUIDE = { Ecosystems: '2067919930', Landscapes: '840237878', Sectors: '594431982', Topics: '1082240009' }, GUIDE_COPY = 'data/plan_sections.csv';
+const GUIDE = { Ecosystems: '2067919930', 'Human Landscapes': '840237878', Sectors: '594431982', 'Challenges and Responses': '1082240009' }, GUIDE_COPY = 'data/plan_sections.csv';
 const SAVED_ON = 'December 26, 2026';
 const PAGE_URL = 'https://complexity-group.github.io/report-generator-climate-adaptation-plans/', DATABASE_URL = 'https://complexity-group.github.io/database-worldwide-climate-action-plans/';
 // Spelling variants in the sheet, merged so that each tag appears once in the filters
-const SAME = { wetlands: 'Wetland', floodplains: 'Floodplain', coasta: 'Coastal', watshoe: 'Washoe', mountains: 'Mountain', grasslands: 'Grassland', 'food systems': 'Food' };
+const SAME = { mountainous: 'Mountain Communities', wui: 'Wildland-Urban Interface', wetlands: 'Wetland', floodplains: 'Floodplain', coasta: 'Coastal', watshoe: 'Washoe', mountains: 'Mountain', grasslands: 'Grassland', 'food systems': 'Food' };
 
 const $ = (q) => document.querySelector(q);
 const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
@@ -39,12 +39,12 @@ function toPlan(r) {
   const level = city ? 'City' : county ? 'County' : tribe ? 'Tribe' : state ? 'State' : 'Country or territory';
   const p = { level, country, state, doc: full.split(' - ')[0].replace(/\s*\(\d{4}\)$/, ''), year: clean(r['Publication Date']), link: clean(r['PDF Link']),
     title: { City: city, County: `${county} County`, Tribe: `${tribe} Tribe`, State: state, 'Country or territory': country }[level],
-    eco: tags(r['Terrestrial Ecosystem'], r['Aquatic Ecosystem']), land: tags(r['Human Landscape']), sectors: tags(r.Sectors), topics: tags(r.Topics), notes: [] };
+    eco: tags(r['Terrestrial Ecosystem'], r['Aquatic Ecosystem']), land: tags(r['Human Landscape']), sectors: tags(r.Sectors), topics: tags(r['Challenges and Responses'] || r.Topics), notes: [] };
   p.all = [...p.eco, ...p.land, ...p.sectors, ...p.topics];
   return p;
 }
 
-const GROUPS = { eco: 'Ecosystems', land: 'Landscapes', sectors: 'Sectors', topics: 'Topics' };
+const GROUPS = { eco: 'Ecosystems', land: 'Human Landscapes', sectors: 'Sectors', topics: 'Challenges and Responses' };
 let plans = [], guide = new Map();
 const chosen = () => Object.fromEntries(Object.keys(GROUPS).map((g) => [g, [...document.querySelectorAll(`#groups input[name=${g}]:checked`)].map((i) => i.value)]));
 
@@ -56,7 +56,7 @@ function detail(c, impacts, measures) {
 function update() {
   const c = chosen(), any = Object.values(c).some((v) => v.length), found = matchPlans(plans, c, $('#level').value), picked = Object.values(c).flat();
   const notes = found.flatMap((p) => p.notes.filter((n) => n.tags.some((t) => picked.includes(t)))), n = (kind) => notes.filter((x) => x.kind === kind).length;
-  $('#match').textContent = !any ? 'Pick at least one ecosystem, landscape, sector or topic.' : found.length ? `${plural(found.length, 'plan')} ${found.length === 1 ? 'matches' : 'match'} your choices.` : 'No plans match all of these choices.';
+  $('#match').textContent = !any ? 'Pick at least one category.' : found.length ? `${plural(found.length, 'plan')} ${found.length === 1 ? 'matches' : 'match'} your choices.` : 'No plans match all of these choices.';
   $('#detail').textContent = any && found.length ? detail(c, n('Impact'), n('Measure')) : any ? 'Try removing a choice, or using fewer groups.' : '';
   $('#cite-title').textContent = any ? reportTitle([...new Set(picked)]) : 'How others plan to adapt: [your choices]';
   $('#go').disabled = false; $('#need').hidden = true; $('#clear').hidden = !any; $('#said').textContent = '';
@@ -116,7 +116,7 @@ async function loadGuide() {
   catch (e) { console.warn(e); rows = (await load([GUIDE_COPY])).rows; }
   const out = new Map();
   for (const r of rows) {
-    const key = `${clean(r.Group)}|${clean(r.Category)}`; if (!clean(r.Section)) continue;
+    const key = `${clean(r.Group)}|${SAME[clean(r.Category).toLowerCase()] || clean(r.Category)}`; if (!clean(r.Section)) continue;
     if (!out.has(key)) out.set(key, []);
     out.get(key).push({ part: clean(r.Part), section: clean(r.Section), type: clean(r['Section Type']), desc: clean(r['What It Is Meant to Describe']), text: clean(r['What the Plans Include']), examples: toExamples(r['Interesting Examples (PDF Page)'], r['PDF Links (Same Order as the Examples)']) });
   }

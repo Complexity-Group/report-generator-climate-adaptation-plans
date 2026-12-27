@@ -2,7 +2,7 @@
 
 **Live page:** https://complexity-group.github.io/report-generator-climate-adaptation-plans/
 
-Creates a PDF report on how other places plan to adapt to climate change, for any combination of ecosystems, landscapes, sectors and topics. It is for people whose place has no adaptation plan yet, and for anyone who wants to learn from places facing similar conditions.
+Creates a PDF report on how other places plan to adapt to climate change, for any combination of ecosystems, human landscapes, sectors, and challenges and responses. It is for people whose place has no adaptation plan yet, and for anyone who wants to learn from places facing similar conditions.
 
 ## Report sections
 Reports share one order. Parts 4 to 8 follow a climate action plan: each section says what it is for, what existing plans include, and gives examples with page numbers.
@@ -49,7 +49,7 @@ Reports share one order. Parts 4 to 8 follow a climate action plan: each section
 ## Updating
 - **New plan:** add it to the `Database` tab of the Google Sheet. It counts in reports right away.
 - **Impacts and measures for a plan:** add one row each to the `Summaries` tab. The `PDF Link` must be exactly the same as in the `Database` tab.
-- **Plan sections:** edit the `Ecosystems`, `Landscapes`, `Sectors` and `Topics` tabs. In the examples column, keep one example per line in the form `• Text (Place, p. 12)`, and put its PDF link on the same line of the last column. New plans do not change these tabs by themselves.
+- **Plan sections:** edit the `Ecosystems`, `Human Landscapes`, `Sectors`, and `Challenges and Responses` tabs. In the examples column, keep one example per line in the form `• Text (Place, p. 12)`, and put its PDF link on the same line of the last column. New plans do not change these tabs by themselves.
 - **Replaced PDF:** when a plan's link changes, its old statements stop appearing. Add new rows for the new document.
 
 | Column | What to enter |

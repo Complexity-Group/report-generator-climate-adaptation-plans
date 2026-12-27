@@ -21,7 +21,7 @@ const QUESTIONS = {
   Urban: 'Which neighborhoods are hottest or flood most often, and who lives there?',
   Historic: 'Which historic places could be damaged, and what can be done without harming their character?',
   Cultural: 'Which places and practices matter most to people here, and how could the climate affect them?',
-  Mountainous: 'Which roads, homes and water sources could be cut off by landslides, floods or fire?',
+  'Mountain Communities': 'Which roads, homes and water sources could be cut off by landslides, floods or fire?',
   Agriculture: 'What advice, seed, insurance or credit would farmers need before they could change what they do?',
   Energy: 'Which parts of the power supply could fail in heat, floods or drought, and what must keep running?',
   Forestry: 'How will the choice of trees, thinning and planting change as conditions shift?',
@@ -50,7 +50,7 @@ const QUESTIONS = {
   Scrub: 'Where does scrub hold soil in place or shelter wildlife, and what is replacing it?',
   Woodlands: 'Which woodlands are still healthy, and will young trees survive hotter, drier summers?',
   Military: 'How do bases and local communities share plans for flooding, water, power and access roads?',
-  WUI: 'How many homes sit next to wildland, and do people there know when and how to leave?',
+  'Wildland-Urban Interface': 'How many homes sit next to wildland, and do people there know when and how to leave?',
   Biomass: 'Where would the wood or waste come from, and who would live next to the plant?',
   'Economic Development': 'Which local jobs are most exposed to the climate, and which new ones could adaptation create?',
   'Environmental Justice': 'Which communities already carry the most pollution and risk, and are they first in line for protection?',
@@ -101,7 +101,7 @@ function notesFor(kind, tag, plans, all) {
 const place = (p) => (p.level === 'Country or territory' ? p.title : [p.title, p.level !== 'State' && p.state, p.country].filter(Boolean).join(', '));
 const planLabel = (p) => p.doc + (p.year ? ` (${p.year})` : '');
 
-/* The guide: what plans contain, section by section, for each category (tabs Ecosystems, Landscapes, Sectors and Topics of the sheet). */
+/* The guide: what plans contain, section by section, for each category (tabs Ecosystems, Human Landscapes, Sectors, and Challenges and Responses of the sheet). */
 const PARTS = [['A', 'Setting the scene'], ['B', 'Climate risks'], ['C', 'Adaptation'], ['D', 'Cutting emissions'], ['E', 'Making it happen']];
 const NOTE = /\s*Examples marked .General example. come from [^.]*\./;
 const sentences = (t) => t.split(/(?<=[.!?])\s+(?=[A-Z])/).filter(Boolean);
@@ -148,7 +148,7 @@ function pickExamples(rows, byLink, picked, matchedLinks, used) {
 const reportTitle = (picked) => `How others plan to adapt: ${list(picked)}`;
 
 function buildReport({ plans, chosen, level, forPlace, today, letter, url, database, guide = new Map() }) {
-  const GROUP_NAMES = { eco: 'Ecosystems', land: 'Landscapes', sectors: 'Sectors', topics: 'Topics' };
+  const GROUP_NAMES = { eco: 'Ecosystems', land: 'Human Landscapes', sectors: 'Sectors', topics: 'Challenges and Responses' };
   const picks = Object.entries(chosen).flatMap(([g, tags]) => tags.map((tag) => ({ group: GROUP_NAMES[g], tag })));
   const matched = matchPlans(plans, chosen, level), picked = [...new Set(picks.map((x) => x.tag))], several = picks.length > 1;
   const width = letter ? 612 : 595.28, inner = width - 112;
@@ -224,7 +224,7 @@ function buildReport({ plans, chosen, level, forPlace, today, letter, url, datab
   };
 
   const top = others('sectors').slice(0, 3).map((x) => x[0]), topTopics = others('topics').slice(0, 3).map((x) => x[0]);
-  const chosenRows = [['Ecosystems', chosen.eco], ['Landscapes', chosen.land], ['Sectors', chosen.sectors], ['Topics', chosen.topics], ['Type of place', level ? [level] : []]].filter((r) => r[1]?.length);
+  const chosenRows = [['Ecosystems', chosen.eco], ['Human landscapes', chosen.land], ['Sectors', chosen.sectors], ['Challenges and responses', chosen.topics], ['Type of place', level ? [level] : []]].filter((r) => r[1]?.length);
   const levelNames = { 'Country or territory': ['country or territory', 'countries or territories'], State: ['state', 'states'], County: ['county', 'counties'], City: ['city', 'cities'], Tribe: ['tribe', 'tribes'] };
 
   const content = [
@@ -245,7 +245,7 @@ function buildReport({ plans, chosen, level, forPlace, today, letter, url, datab
       ...(!several && specific.length ? [{ text: [{ text: 'Topics to plan for: ', bold: true }, `${list(specific.slice(0, 5).map((s) => s.name.toLowerCase()))}.`] }] : []),
       ...(hazards.length ? [`Among the impacts these plans describe, the most common ${hazards.length === 1 ? 'concern is' : 'concerns are'} ${list(hazards.slice(0, 3).map(([t]) => t.toLowerCase()))}.`] : []),
       ...(approaches.length ? [`Of the ${count(measures.length, 'planned measure')} summarized for your selection, the largest group is ${approaches[0].name.toLowerCase()} (${approaches[0].n})${approaches[1] ? `, followed by ${approaches[1].name.toLowerCase()} (${approaches[1].n})` : ''}.`] : []),
-      ...(top.length ? [`Beyond your selection, these plans most often cover ${list(top)}${topTopics.length ? `, and the topics ${list(topTopics)}` : ''}.`] : []),
+      ...(top.length ? [`Beyond your selection, these plans most often cover ${list(top)}${topTopics.length ? `. The challenges and responses they most often cover are ${list(topTopics)}` : ''}.`] : []),
     ]),
 
     h1('What this report covers'),
