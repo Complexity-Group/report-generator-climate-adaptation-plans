@@ -59,7 +59,7 @@ function update() {
   $('#match').textContent = !any ? 'Pick at least one ecosystem, landscape, sector or topic.' : found.length ? `${plural(found.length, 'plan')} ${found.length === 1 ? 'matches' : 'match'} your choices.` : 'No plans match all of these choices.';
   $('#detail').textContent = any && found.length ? detail(c, n('Impact'), n('Measure')) : any ? 'Try removing a choice, or using fewer groups.' : '';
   $('#cite-title').textContent = any ? reportTitle([...new Set(picked)]) : 'How others plan to adapt: [your choices]';
-  $('#go').disabled = !found.length; $('#clear').hidden = !any; $('#said').textContent = '';
+  $('#go').disabled = false; $('#need').hidden = true; $('#clear').hidden = !any; $('#said').textContent = '';
 }
 
 const script = (src) => new Promise((ok, no) => { const s = el('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error('Could not load ' + src)); document.head.append(s); });
@@ -78,6 +78,14 @@ function loadPdfTools() {
 async function create(e) {
   e.preventDefault();
   if ($('#go').disabled) return;
+  // Nothing to report on yet: take the visitor to the categories and say what is needed
+  const now = chosen(), any = Object.values(now).some((v) => v.length);
+  if (!any || !matchPlans(plans, now, $('#level').value).length) {
+    $('#need').textContent = any ? 'No plans match all of your choices. Remove one, or use fewer groups, then create your report.' : 'Pick at least one category below, then create your report.';
+    $('#need').hidden = false; $('#need').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    ($('#groups input:checked') || $('#groups input')).focus({ preventScroll: true });
+    return;
+  }
   $('#go').disabled = true; $('#said').textContent = 'Creating your report. This can take a few seconds.';
   try {
     await loadPdfTools();
