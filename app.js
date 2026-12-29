@@ -7,7 +7,7 @@ const PLANS = [SHEET + '86603214', 'data/climate_action_plans.csv'];
 const NOTES = [SHEET + '1794097474', 'data/plan_notes.csv'];
 const GUIDE = { Ecosystems: '2067919930', 'Human Landscapes': '840237878', Sectors: '594431982', 'Challenges and Responses': '1082240009' }, GUIDE_COPY = 'data/plan_sections.csv';
 const SAVED_ON = 'December 26, 2026';
-const PAGE_URL = 'https://complexity-group.github.io/report-generator-climate-adaptation-plans/', DATABASE_URL = 'https://complexity-group.github.io/database-worldwide-climate-action-plans/';
+const PAGE_URL = 'https://www.complexitygroup.org/report-generator-climate-adaptation-plans/', DATABASE_URL = 'https://www.complexitygroup.org/database-worldwide-climate-action-plans/';
 // Spelling variants in the sheet, merged so that each tag appears once in the filters
 const SAME = { mountainous: 'Mountain Communities', wui: 'Wildland-Urban Interface', wetlands: 'Wetland', floodplains: 'Floodplain', coasta: 'Coastal', watshoe: 'Washoe', mountains: 'Mountain', grasslands: 'Grassland', 'food systems': 'Food' };
 
