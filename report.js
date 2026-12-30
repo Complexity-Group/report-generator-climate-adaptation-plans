@@ -295,7 +295,7 @@ function buildReport({ plans, chosen, level, forPlace, today, letter, url, datab
     bullets([
       'A measure in a plan is an intention. The report does not show whether it was funded, carried out or worked.',
       'It shows a few examples, impacts and measures from the plans, not all of them. A subject that is missing here may still be in a plan.',
-      'Claude, an AI model, wrote the section descriptions, chose the passages and summarized them, and many come from plans in other languages. Check the page in the plan before you rely on or quote anything.',
+      'Claude (Opus 5.6), an AI model, wrote the section descriptions, chose the passages and summarized them, and many come from plans in other languages. Check the page in the plan before you rely on or quote anything.',
       'Statements such as “most plans” describe the plans in the database, which is not a complete list of the world’s plans.',
       'Most categories were assigned by counting words in each document, so some plans may be missing or included by mistake.',
       'What suits one place may not suit another. Local data, local knowledge and professional advice are still needed.',
