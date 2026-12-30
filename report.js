@@ -77,6 +77,8 @@ const APPROACHES = [
 const approachOf = (text) => (APPROACHES.find(([, , re]) => re.test(text)) || APPROACHES[5])[0];
 
 const list = (a) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`);
+// Names that contain "and" or a comma are separated by semicolons, so each stays distinct
+const listNames = (a) => (a.length > 1 && a.some((t) => / and |,/.test(t)) ? a.join('; ') : list(a));
 const count = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
 const tally = (items) => { const n = new Map(); for (const t of items) n.set(t, (n.get(t) || 0) + 1); return [...n].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])); };
 
@@ -96,6 +98,14 @@ function notesFor(kind, tag, plans, all) {
   byPlan.sort((a, b) => b[0].score - a[0].score || (b[0].plan.level !== 'Country or territory') - (a[0].plan.level !== 'Country or territory'));
   const out = []; for (let i = 0; byPlan.some((l) => l[i]); i++) for (const l of byPlan) if (l[i]) out.push(l[i]);
   return out;
+}
+
+// A statement that rewords an example from the same page: most of its words are also in the example
+const stems = (t) => new Set((t.toLowerCase().match(/[\p{L}\p{N}]{3,}/gu) || []).filter((w) => !/^(the|and|for|with|that|from|are|will|would)$/.test(w)).map((w) => w.slice(0, 5)));
+function restates(note, example) {
+  if (note.plan.link !== example.link || String(note.page) !== String(example.page)) return false;
+  const a = stems(note.text), b = stems(example.text);
+  return [...a].filter((w) => b.has(w)).length >= a.size * 0.6;
 }
 
 const place = (p) => (p.level === 'Country or territory' ? p.title : [p.title, p.level !== 'State' && p.state, p.country].filter(Boolean).join(', '));
@@ -145,7 +155,7 @@ function pickExamples(rows, byLink, picked, matchedLinks, used) {
   return out;
 }
 
-const reportTitle = (picked) => `How others plan to adapt: ${list(picked)}`;
+const reportTitle = (picked) => `Adaptation trends: ${list(picked)}`;
 
 function buildReport({ plans, chosen, level, forPlace, today, letter, url, database, guide = new Map() }) {
   const GROUP_NAMES = { eco: 'Ecosystems', land: 'Human Landscapes', sectors: 'Sectors', topics: 'Challenges and Responses' };
@@ -154,7 +164,7 @@ function buildReport({ plans, chosen, level, forPlace, today, letter, url, datab
   const width = letter ? 612 : 595.28, inner = width - 112;
   // Each statement appears once. The choices take turns, so one of them can't use up all the statements they share.
   const share = (kind, max) => {
-    const used = new Set(), pool = picked.map((tag) => notesFor(kind, tag, matched, picked).filter((x) => !shownText.has(norm(x.text)))), shown = picked.map(() => []);
+    const used = new Set(), pool = picked.map((tag) => notesFor(kind, tag, matched, picked).filter((x) => !shownText.has(norm(x.text)) && !shownExamples.some((e) => restates(x, e)))), shown = picked.map(() => []);
     for (let more = true; more;) { more = false; pool.forEach((l, i) => { const next = shown[i].length < max && l.find((x) => !used.has(x.id)); if (next) { used.add(next.id); shown[i].push(next); more = true; } }); }
     return shown.map((l, i) => ({ shown: l, total: l.length + pool[i].filter((x) => !used.has(x.id)).length }));
   };
@@ -166,6 +176,7 @@ function buildReport({ plans, chosen, level, forPlace, today, letter, url, datab
   const overlap = specific.filter((s) => s.rows.length > 1).sort((x, y) => y.rows.length - x.rows.length);
   // Statements already used as examples are not repeated
   const norm = (t) => t.replace(/\.$/, ''), shownText = new Set([...used].map(norm));
+  const shownExamples = PARTS.flatMap(([k]) => parts[k].sections.flatMap((s) => s.examples));
   const impactShare = share('Impact', PER_IMPACT), measureShare = share('Measure', PER_TAG);
   const sections = picked.map((tag, i) => ({ tag, plans: matched.filter((p) => p.all.includes(tag)), impacts: impactShare[i], ...measureShare[i] }));
   // Everything the matching plans say about the chosen subjects, for the counts and comparisons
@@ -230,7 +241,7 @@ function buildReport({ plans, chosen, level, forPlace, today, letter, url, datab
   const content = [
     // Cover
     { text: 'CLIMATE ADAPTATION REPORT', style: 'eyebrow', margin: [0, 52, 0, 16] },
-    { text: 'How others plan to adapt', style: 'title' },
+    { text: 'Adaptation trends:', style: 'title' },
     { text: list(picked), style: 'subtitle' },
     ...(forPlace ? [{ text: [{ text: 'Prepared for  ', color: COLORS.faint }, forPlace], style: 'body', margin: [0, 18, 0, 0], fontSize: 13 }] : []),
     { canvas: [{ type: 'line', x1: 0, y1: 0, x2: inner, y2: 0, lineWidth: .7, lineColor: COLORS.ink }], margin: [0, 28, 0, 14] },
@@ -241,8 +252,8 @@ function buildReport({ plans, chosen, level, forPlace, today, letter, url, datab
     { ...h1('Summary'), pageBreak: 'before' },
     bullets([
       `${count(matched.length, 'plan')} from ${count(countries, 'country or territory', 'countries and territories')} ${matched.length === 1 ? 'matches' : 'match'} this selection${years.length ? (Math.min(...years) === Math.max(...years) ? `, published in ${years[0]}` : `, published between ${Math.min(...years)} and ${Math.max(...years)}`) : ''}. By type of place: ${list(levels.map(([l, n]) => `${n} ${levelNames[l][n === 1 ? 0 : 1]}`))}.`,
-      ...(several && overlap.length ? [{ text: [{ text: 'Where your choices meet: ', bold: true }, `${list(overlap.slice(0, 4).map((s) => s.name.toLowerCase()))}. Work on these topics can serve more than one of your choices.`] }] : []),
-      ...(!several && specific.length ? [{ text: [{ text: 'Topics to plan for: ', bold: true }, `${list(specific.slice(0, 5).map((s) => s.name.toLowerCase()))}.`] }] : []),
+      ...(several && overlap.length ? [{ text: [{ text: 'Where your choices meet: ', bold: true }, `${listNames(overlap.slice(0, 4).map((s) => s.name.toLowerCase()))}. Work on these topics can serve more than one of your choices.`] }] : []),
+      ...(!several && specific.length ? [{ text: [{ text: 'Topics to plan for: ', bold: true }, `${listNames(specific.slice(0, 5).map((s) => s.name.toLowerCase()))}.`] }] : []),
       ...(hazards.length ? [`Among the impacts these plans describe, the most common ${hazards.length === 1 ? 'concern is' : 'concerns are'} ${list(hazards.slice(0, 3).map(([t]) => t.toLowerCase()))}.`] : []),
       ...(approaches.length ? [`Of the ${count(measures.length, 'planned measure')} summarized for your selection, the largest group is ${approaches[0].name.toLowerCase()} (${approaches[0].n})${approaches[1] ? `, followed by ${approaches[1].name.toLowerCase()} (${approaches[1].n})` : ''}.`] : []),
       ...(top.length ? [`Beyond your selection, these plans most often cover ${list(top)}${topTopics.length ? `. The challenges and responses they most often cover are ${list(topTopics)}` : ''}.`] : []),
@@ -253,7 +264,7 @@ function buildReport({ plans, chosen, level, forPlace, today, letter, url, datab
     { table: { widths: [110, '*'], body: chosenRows.map(([k, v]) => [{ text: k, style: 'label' }, { text: v.join(', '), style: 'body', margin: [0, 0, 0, 0] }]) }, layout: hair, margin: [0, 2, 0, 10] },
     p(several ? 'A plan matches when it has at least one of your choices in every group you used. Plans that share the most choices come first.' : 'A plan matches when it is listed under this category in the database.'),
     ...(guided ? [p(`The parts that follow keep the order of a climate action plan. Each section says what it is for, what existing plans put in it, and how some of them did it. You can use them as an outline for your own plan.${several ? ' A section that applies to several of your choices appears once, with what is particular to each choice listed under it.' : ''}`),
-      p('A count such as “in 30 of the 42 plans searched” comes from a word search of the plans that could be read, so it is approximate. A “general example” comes from a plan with your category but is about something else.', { style: 'small', margin: [0, 0, 0, 8] })] : []),
+      p('A count such as “in 30 of the 42 plans searched” comes from a word search of the plans that could be read, so it is approximate. Its total is the number of readable plans searched for that category, so it can differ from the number of matching plans in this report. A “general example” comes from a plan with your category but is about something else.', { style: 'small', margin: [0, 0, 0, 8] })] : []),
 
     ...(several && specific.length ? [h1('How your choices connect'),
       p(overlap.length ? `${count(overlap.length, 'topic')} in the adaptation and emissions parts ${overlap.length === 1 ? 'matters' : 'matter'} for more than one of your choices. ${overlap.length === 1 ? 'It comes' : 'They come'} first here and in those parts, because one measure may do several jobs.` : 'None of the topics in the adaptation and emissions parts is shared by your choices, so each is covered separately.'),
@@ -314,7 +325,7 @@ function buildReport({ plans, chosen, level, forPlace, today, letter, url, datab
   return { matched, nMeasures, parts, doc: {
     info: { title: reportTitle(picked), author: 'Complexity Group', subject: 'Climate adaptation report', creator: url },
     pageSize: letter ? 'LETTER' : 'A4', pageMargins: [56, 60, 56, 60], lang: 'en',
-    footer: (page, pages) => (page === 1 ? '' : { columns: [{ text: (`How others plan to adapt: ${list(picked)}`.length > 90 ? `How others plan to adapt: ${picked.length} choices` : `How others plan to adapt: ${list(picked)}`), style: 'small' }, { text: `${page} of ${pages}`, style: 'small', alignment: 'right', width: 60 }], margin: [56, 22, 56, 0] }),
+    footer: (page, pages) => (page === 1 ? '' : { columns: [{ text: (reportTitle(picked).length > 90 ? `Adaptation trends: ${picked.length} choices` : reportTitle(picked)), style: 'small' }, { text: `${page} of ${pages}`, style: 'small', alignment: 'right', width: 60 }], margin: [56, 22, 56, 0] }),
     background: (page) => (page === 1 ? { canvas: [{ type: 'rect', x: 0, y: 0, w: width, h: letter ? 792 : 841.89, color: COLORS.stone }] } : null),
     // Keeps a heading together with what follows it
     pageBreakBefore: (n, after) => n.headlineLevel === 1 ? n.startPosition.verticalRatio > .74 : n.headlineLevel === 2 && (n.style === 'h2' || n.style === 'band') && n.startPosition.verticalRatio > .8 || n.headlineLevel === 3 && n.startPosition.verticalRatio > .9,
