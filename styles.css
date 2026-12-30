@@ -107,3 +107,8 @@ input[type=text]{display:block;width:100%;font:400 1.08rem/1.4 var(--serif);colo
 .toc{list-style:none;counter-reset:n;margin:0;padding:0}.toc li{counter-increment:n;display:grid;grid-template-columns:34px 190px 1fr;gap:4px 12px;padding:12px 0;border-bottom:1px solid #cfcabe}.toc li:last-child{border-bottom:0}.toc li::before{content:counter(n);font:500 .92rem/1.9 var(--serif);color:var(--ink3)}.toc span{color:var(--ink2)}
 @media(max-width:760px){.groups,.extra{grid-template-columns:1fr}.toc li{grid-template-columns:28px 1fr}.toc span{grid-column:2}}
 .need{font:600 1.06rem/1.45 var(--serif);background:var(--mint);border-left:3px solid var(--new);padding:calc(12px + .07em) 16px calc(12px - .07em);margin:0 0 22px;scroll-margin-top:84px}.need[hidden]{display:none}
+/* Back to top, in the bottom-right corner of each section */
+.up{position:absolute;right:30px;bottom:0;display:inline-flex;align-items:center;gap:6px;padding:14px 0;font:400 .8rem/1.4 var(--sans);color:var(--ink2);text-decoration:none;white-space:nowrap}.up .arrow{width:9px;height:9px;fill:none;stroke:currentColor;stroke-width:1.3}
+.sec .bd,.filters{padding-bottom:58px}footer dd:has(.up){padding-bottom:36px}
+@media(max-width:760px){.up{right:20px}}
+@media print{.up{display:none}}
