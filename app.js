@@ -58,7 +58,7 @@ function update() {
   const notes = found.flatMap((p) => p.notes.filter((n) => n.tags.some((t) => picked.includes(t)))), n = (kind) => notes.filter((x) => x.kind === kind).length;
   $('#match').textContent = !any ? 'Pick at least one category.' : found.length ? `${plural(found.length, 'plan')} ${found.length === 1 ? 'matches' : 'match'} your choices.` : 'No plans match all of these choices.';
   $('#detail').textContent = any && found.length ? detail(c, n('Impact'), n('Measure')) : any ? 'Try removing a choice, or using fewer groups.' : '';
-  $('#cite-title').textContent = any ? reportTitle([...new Set(picked)]) : 'How others plan to adapt: [your choices]';
+  $('#cite-title').textContent = any ? reportTitle([...new Set(picked)]) : 'Adaptation trends: [your choices]';
   $('#go').disabled = false; $('#need').hidden = true; $('#clear').hidden = !any; $('#said').textContent = '';
 }
 

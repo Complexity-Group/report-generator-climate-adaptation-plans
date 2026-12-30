@@ -70,11 +70,11 @@ If the sheet cannot be read, the page uses the saved copies in `data/`.
 
 A report, using the title on its cover. Replace the parts in brackets with your choices and the date on the cover:
 
-> Complexity Group. (2026). *How others plan to adapt: [your choices]* [Report created on [date]]. Climate Adaptation Report Generator. https://www.complexitygroup.org/report-generator-climate-adaptation-plans/
+> Complexity Group. (2026). *Adaptation trends: [your choices]* [Report created on [date]]. Climate Adaptation Report Generator. https://www.complexitygroup.org/report-generator-climate-adaptation-plans/
 
 For example:
 
-> Complexity Group. (2026). *How others plan to adapt: Marine, Coastal and Tourism* [Report created on December 26, 2026]. Climate Adaptation Report Generator. https://www.complexitygroup.org/report-generator-climate-adaptation-plans/
+> Complexity Group. (2026). *Adaptation trends: Marine, Coastal and Tourism* [Report created on December 26, 2026]. Climate Adaptation Report Generator. https://www.complexitygroup.org/report-generator-climate-adaptation-plans/
 
 The report generator itself:
 
