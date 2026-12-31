@@ -112,3 +112,50 @@ input[type=text]{display:block;width:100%;font:400 1.08rem/1.4 var(--serif);colo
 .sec .bd,.filters{padding-bottom:58px}footer dd:has(.up){padding-bottom:36px}
 @media(max-width:760px){.up{right:20px}}
 @media print{.up{display:none}}
+
+/* Site header, stacked above the page's own bar */
+.site{position:sticky;top:0;z-index:6;height:63px;background:linear-gradient(90deg,transparent,var(--rule) 12%,var(--rule) 88%,transparent) bottom/100% 1px no-repeat,var(--page)}
+.site-in{--edge:max(20px,(100vw - 1216px)/2);margin:0 var(--edge);position:relative;display:flex;justify-content:space-between;height:62px;border-left:1px solid var(--rule)}
+.site-logo{display:flex;align-items:center;gap:10px;padding-left:28px;font:500 1.344rem/1.02 var(--serif);letter-spacing:-.015em;color:var(--ink);text-decoration:none}
+.site-logo:hover{color:var(--ink)}.site-logo span{font-family:inherit}.site-logo img{display:block;width:50px;height:50px}
+.site nav{display:flex;flex:none}
+.site nav a{display:grid;place-items:center;flex:none;height:auto;min-width:122px;padding:0 16px;border-left:1px solid var(--rule);font:500 .84rem/1.2 var(--sans);color:var(--ink);text-decoration:none;white-space:nowrap}
+.site nav a:first-child{border-left:1px solid var(--rule)}.site nav a:last-child{border-right:1px solid var(--rule)}
+.site nav a:hover{background:none;color:var(--new)}.site nav a:focus-visible{outline-offset:-4px}
+.site nav .give{display:flex;align-items:center;justify-content:center;gap:9px;background:var(--new);color:#fff;border-color:var(--new)}
+.site nav .give:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.site .give svg{width:9px;height:9px;fill:none;stroke:currentColor;stroke-width:1.2}
+.site-skip{position:absolute;left:12px;top:-60px;z-index:20;background:var(--page);padding:10px 14px;font:600 .9rem var(--sans);color:var(--ink)}.site-skip:focus{top:10px}
+@media(min-width:861px) and (max-width:1100px){.site nav a{min-width:0;padding:0 14px}}
+@media(max-width:860px){.site{height:105px}.site-in{flex-direction:column;height:104px;border-right:1px solid var(--rule)}.site-logo{height:61px;flex:none}.site nav{border-top:1px solid var(--rule);height:42px}.site nav a{flex:auto;min-width:0;padding:0 6px;font-size:.78rem}.site nav a:first-child{border-left:0}.site nav a:nth-child(5){border-right:0}.site nav .give{position:absolute;right:0;top:0;height:61px;padding:0 20px;border:0}}
+@media(max-width:700px){.site-in{--edge:12px}.site-logo{padding-left:12px}}
+@media(max-width:400px){.site nav a:not(.give){padding:0 3px;font-size:min(.78rem,3.3vw)}}
+@media(max-height:480px){.site{position:relative}}
+@media print{.site,.site-skip{display:none}}
+/* The page bar scrolls away under the site header, as on complexitykids.org/books.html */
+.top{position:static}
+.top nav a{height:54px}
+html{scroll-padding-top:63px}main [id][id]{scroll-margin-top:0!important}
+@media(max-width:860px){html{scroll-padding-top:105px}}
+@media(max-height:480px){html{scroll-padding-top:0}}
+
+/* The footer of the Complexity Group home page */
+.cgf{--page:#ebe8e1;--ink:#22211d;--ink2:#565249;--rule:#5c5950;--new:#006b45;--sans:Manrope,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--serif:Newsreader,Georgia,"Times New Roman",serif;margin-top:64px;background:#e3dfd4;color:var(--ink);font:400 1rem/1.5 var(--serif);text-align:left;overflow:clip}
+.cgf *{box-sizing:border-box;font-family:inherit}
+.cgf a{color:inherit;text-decoration:none}.cgf a:hover{color:var(--new)}.cgf a:focus-visible{outline:3px solid var(--new);outline-offset:3px}
+.cgf-box{--edge:max(20px,(100vw - 1216px)/2);margin:0 var(--edge);position:relative;border:1px solid var(--rule)}
+.cgf-box::before,.cgf-box::after{content:"";position:absolute;left:calc(-1*var(--edge));right:calc(-1*var(--edge));height:1px;top:-1px;background:linear-gradient(90deg,transparent,var(--rule) var(--edge),var(--rule) calc(100% - var(--edge)),transparent)}
+.cgf-box::after{top:auto;bottom:-1px}
+.cgf-logo{padding:64px 30px 74px}.cgf .cgf-logo a{display:inline-flex;align-items:center;gap:16px;font:500 2.2rem/1.02 var(--serif);letter-spacing:-.015em;color:var(--ink)}.cgf-logo img{display:block;width:82px;height:82px;margin:0}
+.cgf-cols{display:grid;grid-template-columns:2fr 1fr 1fr;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}.cgf-cols>*{margin:0;padding:26px 30px 34px}.cgf-cols>*+*{border-left:1px solid var(--rule)}
+.cgf-cols>p{max-width:none;font-size:1.1rem;line-height:1.5;color:var(--ink2)}
+.cgf .cgf-cols h2{margin:0 0 10px;padding:0;font:500 .7rem/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+.cgf-cols ul{list-style:none;margin:0;padding:0}.cgf-cols li{margin:0}.cgf .cgf-cols li a{display:inline-block;padding:4px 0;font:400 1.1rem/1.35 var(--serif);color:var(--ink);overflow-wrap:anywhere}.cgf .cgf-cols li a:hover{color:var(--new);text-decoration:underline;text-underline-offset:4px}
+.cgf-cols address{margin-top:12px;font-style:normal;font-size:1.02rem;line-height:1.45;color:var(--ink2)}
+.cgf-end{display:flex;justify-content:space-between;gap:16px;padding:14px 30px;font:400 .8rem/1.4 var(--sans);color:var(--ink2)}.cgf-end a{white-space:nowrap}.cgf-end svg{width:9px;height:9px;fill:none;stroke:currentColor;stroke-width:1.3}
+.cgf-ein{white-space:nowrap}.cgf .cgf-end a.cgf-ein{margin-left:12px;text-decoration:underline;text-underline-offset:3px}
+@media(min-width:1001px){.cgf-box{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr) minmax(256px,1fr);grid-template-rows:auto 1fr auto}.cgf-logo{grid-area:1/1;padding:34px 30px 0}.cgf-cols{display:contents}.cgf-cols>p{grid-area:2/1;padding:20px 30px 36px}.cgf-cols>div{grid-row:1/3;border-left:1px solid var(--rule)}.cgf-end{grid-area:3/1/4/-1;border-top:1px solid var(--rule)}}
+@media(max-width:1000px){.cgf-logo{padding-block:30px 0}.cgf-cols{grid-template-columns:1fr 1fr;border-top:0}.cgf-cols>p{grid-column:1/3;border-bottom:1px solid var(--rule);padding-block:18px 30px}.cgf-cols>p+*{border-left:0}}
+@media(max-width:700px){.cgf-box{--edge:12px}.cgf-logo{padding:30px 14px 0}.cgf-cols>*{padding-inline:14px}.cgf-end{padding-inline:14px}}
+@media(max-width:460px){.cgf-cols{grid-template-columns:minmax(0,1fr)}.cgf-cols>p{grid-column:1}.cgf-cols>*+*{border-left:0}.cgf-cols>div+div{border-top:1px solid var(--rule)}}
+@media print{.cgf{display:none}}
