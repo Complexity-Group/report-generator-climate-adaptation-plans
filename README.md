@@ -82,7 +82,7 @@ The report generator itself:
 
 ## Research methods disclosure
 
-During the preparation of this page, Complexity Group used Claude (Claude Opus 5.6, Anthropic) to assist with designing the page and report layout, writing the HTML, CSS and JavaScript code, identifying the sections of the plans and describing them, selecting passages from the plans, summarizing and translating them into the examples, impacts and measures shown in the reports, and drafting the explanatory text and questions. After using this tool, Complexity Group reviewed, edited, and validated all code and outputs and takes full responsibility for the final product.
+Complexity Group used Claude (Opus 5.6, Anthropic) to create this report generator.
 
 ## License
 
