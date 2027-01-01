@@ -129,7 +129,7 @@ input[type=text]{display:block;width:100%;font:400 1.08rem/1.4 var(--serif);colo
 @media(min-width:861px) and (max-width:1100px){.site nav a{min-width:0;padding:0 14px}}
 @media(max-width:860px){.site{height:105px}.site-in{flex-direction:column;height:104px;border-right:1px solid var(--rule)}.site-logo{height:61px;flex:none}.site nav{border-top:1px solid var(--rule);height:42px}.site nav a{flex:auto;min-width:0;padding:0 6px;font-size:.78rem}.site nav a:first-child{border-left:0}.site nav a:nth-child(5){border-right:0}.site nav .give{position:absolute;right:0;top:0;height:61px;padding:0 20px;border:0}}
 @media(max-width:700px){.site-in{--edge:12px}.site-logo{padding-left:12px}}
-@media(max-width:400px){.site nav a:not(.give){padding:0 3px;font-size:min(.78rem,3.3vw)}}
+@media(max-width:400px){.site nav a:not(.give){padding:0 3px;font-size:.75rem}}
 @media(max-height:480px){.site{position:relative}}
 @media print{.site,.site-skip{display:none}}
 /* The page bar scrolls away under the site header, as on complexitykids.org/books.html */
