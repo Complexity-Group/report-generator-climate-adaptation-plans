@@ -84,7 +84,7 @@ The report generator itself:
 
 > Complexity Group. (2026). *Climate Adaptation Report Generator* [Web application]. https://www.complexitygroup.org/report-generator-climate-adaptation-plans/
 
-## Acknowledgments
+## Acknowledgements
 
 Complexity Group used Claude (Opus 5.6, Anthropic) to create this report generator.
 
