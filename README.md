@@ -43,7 +43,7 @@ Reports share one order. Parts 4 to 8 follow a climate action plan: each section
 | `data/climate_action_plans.csv` | Saved copy of the plans and tags |
 | `vendor/pdfmake.min.js` | [pdfmake](https://pdfmake.github.io/docs/) 0.2.20, which makes the PDF (MIT license, see `vendor/pdfmake-LICENSE.txt`) |
 | `vendor/*.ttf` | The typefaces of the PDF reports: Newsreader, and Manrope for the small headings (both [SIL Open Font License 1.1](https://openfontlicense.org)) |
-| `styles.css` | Page design. Embeds the Newsreader typeface, and Manrope for the small capital headings and labels (both [SIL Open Font License 1.1](https://openfontlicense.org)) |
+| `styles.css` | Page design. Embeds the Newsreader typeface for text and headings, and Manrope for navigation, buttons, tables and labels, as on the other dashboards (both [SIL Open Font License 1.1](https://openfontlicense.org)) |
 | `CITATION.cff` | Citation details |
 | `LICENSE` | GNU General Public License v3.0 |
 
@@ -66,6 +66,10 @@ When you change `app.js`, `report.js` or `styles.css`, also change the `?v=` val
 
 If the sheet cannot be read, the page uses the saved copies in `data/`.
 
+## Principal Investigator
+
+[Dr. Garry Sotnik](https://www.linkedin.com/in/garry-sotnik/), shown with photo at the top of the page.
+
 ## How to cite
 
 A report, using the title on its cover. Replace the parts in brackets with your choices and the date on the cover:
@@ -80,7 +84,7 @@ The report generator itself:
 
 > Complexity Group. (2026). *Climate Adaptation Report Generator* [Web application]. https://www.complexitygroup.org/report-generator-climate-adaptation-plans/
 
-## Research methods disclosure
+## Acknowledgments
 
 Complexity Group used Claude (Opus 5.6, Anthropic) to create this report generator.
 
