@@ -168,3 +168,12 @@ html{scroll-padding-top:63px}main [id][id]{scroll-margin-top:0!important}
 @media(max-width:760px){.frame,.bar{border-left:1px solid var(--rule);border-right:1px solid var(--rule)}}
 @media(max-width:700px){:root{--edge:12px}.w,.hd,.bd,footer dt,footer dd{padding-left:14px;padding-right:14px}.kpi{padding-left:14px;padding-right:14px}.up{right:14px}}
 @media(max-width:360px){mark,h1,h2{white-space:normal;overflow-wrap:break-word}footer dd a{overflow-wrap:anywhere}}
+
+/* Intro: heading on top, text in two columns below */
+.intro h2.big{max-width:none}
+.intro .cols{columns:2;column-gap:56px;margin-top:24px}
+.intro .cols>p{color:var(--ink2);font-size:1.08rem;max-width:none}.intro .cols>p:first-child{margin-top:0}
+@media(max-width:860px){.intro .cols{columns:1}}
+/* Four lines or fewer: first column only */
+.intro .cols.one{columns:1}.intro .cols.one>p{max-width:calc(50% - 28px)}
+@media(max-width:860px){.intro .cols.one>p{max-width:none}}
